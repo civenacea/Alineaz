@@ -1,0 +1,449 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Typography — Latin display + body, Vazirmatn replaces both on the Persian locale */
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-technical);
+
+  /* ALINEA dark luxury palette */
+  --color-obsidian: #090b0d;
+  --color-charcoal: #121619;
+  --color-graphite: #20272b;
+  --color-gold: #c6a46a;
+  --color-bronze: #92734c;
+  --color-platinum: #b9bec1;
+  --color-stone: #d8d1c5;
+  --color-ivory: #f1ede5;
+  --color-concrete: #777e82;
+
+  /* Semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: dark;
+
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-archivo), var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-technical: ui-monospace, 'SFMono-Regular', 'Roboto Mono', Menlo, monospace;
+
+  --background: #090b0d;
+  --foreground: #f1ede5;
+  --card: #121619;
+  --card-foreground: #f1ede5;
+  --popover: #121619;
+  --popover-foreground: #f1ede5;
+  --primary: #c6a46a;
+  --primary-foreground: #090b0d;
+  --secondary: #20272b;
+  --secondary-foreground: #f1ede5;
+  --muted: #20272b;
+  --muted-foreground: #b9bec1;
+  --accent: #c6a46a;
+  --accent-foreground: #090b0d;
+  --destructive: #b4553f;
+  --border: rgb(241 237 229 / 0.12);
+  --input: rgb(241 237 229 / 0.2);
+  --ring: #c6a46a;
+
+  --radius: 0.125rem;
+}
+
+/* `lang` is set to "fa-IR", so prefix-match rather than compare exactly. */
+html[lang^='fa'] {
+  --font-body: var(--font-vazirmatn), Tahoma, 'Segoe UI', ui-sans-serif, sans-serif;
+  --font-heading: var(--font-vazirmatn), Tahoma, 'Segoe UI', ui-sans-serif, sans-serif;
+  --font-technical: var(--font-vazirmatn), Tahoma, 'Segoe UI', ui-sans-serif, sans-serif;
+}
+
+/* Letter-spacing breaks the joined letterforms of Persian script, so tracking
+   utilities are neutralised on the Persian locale only. */
+html[lang^='fa'] [class*='tracking-'] {
+  letter-spacing: 0 !important;
+}
+
+/* Persian words shown inside English pages (e.g. the "فارسی" language option)
+   need the Persian face, since Latin fonts carry no Arabic-script glyphs. */
+html:not([lang^='fa']) [lang='fa'] {
+  font-family: var(--font-vazirmatn), Tahoma, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #c6a46a;
+    color: #090b0d;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c6a46a;
+    outline-offset: 3px;
+  }
+
+  html[lang^='fa'] :focus-visible {
+    outline-color: #f1ede5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---- Architectural drawing language -------------------------------------- */
+
+/* Fine drafting grid, used on dark cinematic surfaces */
+.bp-grid {
+  background-image:
+    linear-gradient(to right, rgb(241 237 229 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(241 237 229 / 0.05) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+.bp-grid-fine {
+  background-image:
+    linear-gradient(to right, rgb(241 237 229 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(241 237 229 / 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgb(241 237 229 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(241 237 229 / 0.03) 1px, transparent 1px);
+  background-size:
+    88px 88px,
+    88px 88px,
+    22px 22px,
+    22px 22px;
+}
+
+/* Softer grid for charcoal editorial surfaces */
+.bp-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(241 237 229 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(241 237 229 / 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.blueprint-lines {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 47px,
+      rgb(198 164 106 / 0.2) 47px,
+      rgb(198 164 106 / 0.2) 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 87px,
+      rgb(198 164 106 / 0.14) 87px,
+      rgb(198 164 106 / 0.14) 88px
+    );
+}
+
+/* Corner registration ticks — the "sheet" framing used on cards and figures */
+.sheet-marks {
+  position: relative;
+}
+
+.sheet-marks::before,
+.sheet-marks::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: currentColor;
+  opacity: 0.55;
+}
+
+.sheet-marks::before {
+  top: 0;
+  inset-inline-start: 0;
+  border-top: 1px solid;
+  border-inline-start: 1px solid;
+}
+
+.sheet-marks::after {
+  bottom: 0;
+  inset-inline-end: 0;
+  border-bottom: 1px solid;
+  border-inline-end: 1px solid;
+}
+
+/* Slow drifting draft line for section dividers */
+@keyframes alinea-trace {
+  0% {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  60% {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+}
+
+.trace-line {
+  animation: alinea-trace 1.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+html[dir='rtl'] .trace-line {
+  transform-origin: 100% 50%;
+}
+
+/* Champagne-gold metallic lettering for the brand reveal and signature marks */
+.metallic-gold {
+  background: linear-gradient(
+    105deg,
+    #f1ede5 0%,
+    #e6d6b8 22%,
+    #c6a46a 46%,
+    #f1e6cf 58%,
+    #92734c 78%,
+    #c6a46a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Champagne sheen that travels across the wordmark during the brand reveal */
+@keyframes intro-gold-sheen {
+  0% {
+    background-position: 15% 50%;
+  }
+  100% {
+    background-position: 85% 50%;
+  }
+}
+
+.intro-gold-sheen {
+  background-size: 220% 100%;
+  animation: intro-gold-sheen 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+/* ---- Signature film · Scene 01 — the digital void ------------------------- */
+/* A perspective engineering grid the camera drifts through: four infinite planes
+   (floor, ceiling, two walls) whose textures flow toward the viewer. */
+
+.intro-void {
+  perspective: 900px;
+  perspective-origin: 50% 46%;
+}
+
+.intro-void-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.intro-void-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3200px;
+  height: 3200px;
+  margin: -1600px 0 0 -1600px;
+  background-repeat: repeat;
+  background-image:
+    linear-gradient(to right, rgb(198 164 106 / 0.44) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(198 164 106 / 0.44) 1px, transparent 1px),
+    linear-gradient(to right, rgb(241 237 229 / 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(241 237 229 / 0.18) 1px, transparent 1px);
+  background-size:
+    400px 400px,
+    400px 400px,
+    80px 80px,
+    80px 80px;
+}
+
+.intro-void-floor,
+.intro-void-ceiling {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 2%, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent 2%, #000 18%);
+  animation: intro-void-flow-y 2.6s linear infinite;
+}
+
+.intro-void-floor {
+  transform: translateY(262px) rotateX(90deg);
+}
+
+.intro-void-ceiling {
+  transform: translateY(-262px) rotateX(90deg);
+}
+
+.intro-void-wall {
+  -webkit-mask-image: linear-gradient(to left, transparent 2%, #000 18%);
+  mask-image: linear-gradient(to left, transparent 2%, #000 18%);
+  animation: intro-void-flow-x 2.6s linear infinite;
+}
+
+.intro-void-wall-left {
+  transform: translateX(-600px) rotateY(90deg);
+}
+
+.intro-void-wall-right {
+  transform: translateX(600px) rotateY(90deg);
+}
+
+@keyframes intro-void-flow-y {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 400px;
+  }
+}
+
+@keyframes intro-void-flow-x {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -400px 0;
+  }
+}
+
+/* Dark drafting surface the first pencil stroke lands on */
+.intro-paper-dark {
+  background-color: #0b0d0f;
+  background-image:
+    radial-gradient(ellipse 62% 78% at 76% 30%, rgb(198 164 106 / 0.12) 0%, transparent 62%),
+    radial-gradient(ellipse 90% 80% at 32% 50%, rgb(32 39 43 / 0.55) 0%, transparent 72%),
+    repeating-linear-gradient(96deg, rgb(241 237 229 / 0.024) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(3deg, rgb(0 0 0 / 0.24) 0 1px, transparent 1px 7px);
+}
+
+/* Graphite paper grain — warm drawing sheet under a single spotlight */
+.paper-sheet {
+  background-color: #1b1712;
+  background-image:
+    radial-gradient(ellipse 75% 70% at 46% 42%, rgb(226 196 148 / 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, rgb(43 35 26 / 0.4) 0%, rgb(9 11 13 / 0.96) 78%),
+    repeating-linear-gradient(
+      92deg,
+      rgb(241 237 229 / 0.022) 0px,
+      rgb(241 237 229 / 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      2deg,
+      rgb(9 11 13 / 0.14) 0px,
+      rgb(9 11 13 / 0.14) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+/* Editorial body copy defaults */
+.prose-alinea {
+  @apply text-base leading-relaxed text-stone/80 sm:text-[1.0625rem] sm:leading-[1.8];
+}
+
+.prose-alinea p + p {
+  @apply mt-5;
+}
+
+.prose-alinea h2 {
+  @apply mt-14 mb-5 font-display text-2xl font-semibold leading-tight tracking-tight text-ivory sm:text-[2rem];
+}
+
+.prose-alinea h3 {
+  @apply mt-9 mb-3 font-display text-lg font-semibold leading-snug tracking-tight text-ivory sm:text-xl;
+}
+
+.prose-alinea ul {
+  @apply my-6 space-y-3;
+}
+
+.prose-alinea ul li {
+  @apply relative ps-6;
+}
+
+.prose-alinea ul li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.72em;
+  width: 14px;
+  height: 1px;
+  background: #c6a46a;
+}
+
+.prose-alinea a {
+  @apply text-ivory underline decoration-gold decoration-2 underline-offset-4 transition-colors hover:text-gold;
+}
+
+.prose-alinea strong {
+  @apply font-semibold text-ivory;
+}
+
+.ltr-nums {
+  font-variant-numeric: tabular-nums;
+}
